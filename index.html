@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Мессенджер - Голосовые звонки</title>
+    <!-- Подключаем внешние стили -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="card">
+        <!-- ЭКРАН 1: РЕГИСТРАЦИЯ -->
+        <div id="screenLogin">
+            <h3>Вход в мессенджер</h3>
+            <input type="text" id="usernameInput" placeholder="Введите ваше имя">
+            <button id="loginBtn">Подключиться</button>
+        </div>
+
+        <!-- ЭКРАН 2: СПИСОК ПОЛЬЗОВАТЕЛЕЙ -->
+        <div id="screenMain" class="hidden">
+            <h3>Вы вошли как: <span id="myUsername" style="color: #007bff;"></span></h3>
+            <p style="margin: 0; font-size: 14px; color: #555;">Выберите, кому позвонить:</p>
+            <div id="userList"></div>
+            <button id="callBtn" style="margin-top: 15px;">Позвонить</button>
+        </div>
+
+        <!-- ЭКРАН 3: ВХОДЯЩИЙ ВЫЗОВ -->
+        <div id="screenIncoming" class="hidden">
+            <h3 style="text-align: center;">Входящий звонок</h3>
+            <p style="text-align: center; font-size: 18px; font-weight: bold; color: #007bff;" id="incomingUsername"></p>
+            <button id="acceptBtn" style="background: #28a745;">Принять</button>
+            <button id="rejectBtn" class="danger" style="margin-top: 10px;">Отклонить</button>
+        </div>
+
+        <!-- ЭКРАН 4: АКТИВНЫЙ РАЗГОВОР -->
+        <div id="screenCall" class="hidden">
+            <h3 style="text-align: center;">Звонок: <span id="remoteUsername"></span></h3>
+            <div id="status" style="margin-bottom: 15px;">Соединение...</div>
+            
+            <button id="muteMicBtn" class="secondary">Выкл. микрофон</button>
+            <button id="muteSpeakerBtn" class="secondary" style="margin-top: 10px;">Выкл. звук собеседника</button>
+            <button id="hangupBtn" class="danger" style="margin-top: 15px;">Положить трубку</button>
+        </div>
+
+        <audio id="remoteAudio" autoplay></audio>
+    </div>
+
+    <!-- Подключаем внешнюю логику -->
+    <script src="/static/app.js"></script>
+</body>
+</html>
